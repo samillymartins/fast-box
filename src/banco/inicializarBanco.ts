@@ -1,4 +1,5 @@
 import type { SQLiteDatabase } from "expo-sqlite";
+import { migracao002 } from "./migracoes/migracao002";
 
 export async function inicializarBanco(banco: SQLiteDatabase): Promise<void> {
   await banco.execAsync(`
@@ -31,8 +32,15 @@ export async function inicializarBanco(banco: SQLiteDatabase): Promise<void> {
       `);
     });
   }
+  if (versaoAtual < 2) {
+    await banco.withTransactionAsync(async () => {
+      await migracao002(banco);
+      await banco.execAsync("PRAGMA user_version = 2;");
+    });
+  }
 
   if (__DEV__) {
     console.log("Banco de dados inicializado com sucesso.");
   }
 }
+
