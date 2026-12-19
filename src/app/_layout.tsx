@@ -1,26 +1,43 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 
 import { SQLiteProvider } from 'expo-sqlite';
 import { inicializarBanco } from '../banco/inicializarBanco';
 
-SplashScreen.preventAutoHideAsync();
+import {
+  ProvedorAutenticacao,
+  usarAutenticacao,
+} from '../contextos/ContextoAutenticacao';
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+function NavegacaoPrincipal() {
+  const { usuario } = usarAutenticacao();
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+
+      <Stack.Protected guard={usuario === null}>
+        <Stack.Screen name="login" />
+      </Stack.Protected>
+
+      <Stack.Protected guard={usuario !== null}>
+        <Stack.Screen name="(interno)" />
+      </Stack.Protected>
+
+    </Stack>
+  );
+}
+
+export default function LayoutPrincipal() {
+
   return (
     <SQLiteProvider
       databaseName="fast-box.db"
       onInit={inicializarBanco}
     >
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <AnimatedSplashOverlay />
-        <AppTabs />
-      </ThemeProvider>
+      <ProvedorAutenticacao>
+        <NavegacaoPrincipal />
+      </ProvedorAutenticacao>
+
     </SQLiteProvider>
   );
 }
