@@ -67,7 +67,7 @@ export default function TelaLogin() {
                 contentContainerStyle={estilos.conteudo}
                 keyboardShouldPersistTaps="handled"
             >
-                <Text style={estilos.marca}>fast-box</Text>
+                <Text style={estilos.marca}>Fast Box: gerenciamento de caixa rápido</Text>
 
                 <Text style={estilos.titulo}>
                     {primeiroAcesso ? 'Configuração inicial' : 'Entrar'}
