@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react';
+import { Redirect } from 'expo-router';
+
 
 import {
     ActivityIndicator,
@@ -17,7 +19,7 @@ import {
 } from '../contextos/ContextoAutenticacao';
 
 export default function TelaLogin() {
-    const { primeiroAcesso, entrar, cadastrar } = usarAutenticacao();
+    const { usuario, primeiroAcesso, entrar, cadastrar } = usarAutenticacao();
 
     const [nome, definirNome] = useState('');
     const [login, definirLogin] = useState('');
@@ -59,6 +61,10 @@ export default function TelaLogin() {
             processamentoAtivo.current = false;
             definirProcessando(false);
         }
+    }
+
+    if (usuario) {
+        return <Redirect href="/" />;
     }
 
     return (

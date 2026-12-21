@@ -6,22 +6,21 @@ import { inicializarBanco } from '../banco/inicializarBanco';
 
 import {
   ProvedorAutenticacao,
-  usarAutenticacao,
 } from '../contextos/ContextoAutenticacao';
 
 function NavegacaoPrincipal() {
-  const { usuario } = usarAutenticacao();
+
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
 
-      <Stack.Protected guard={usuario === null}>
-        <Stack.Screen name="login" />
-      </Stack.Protected>
 
-      <Stack.Protected guard={usuario !== null}>
-        <Stack.Screen name="(interno)" />
-      </Stack.Protected>
+      <Stack.Screen name="login" />
+
+
+
+      <Stack.Screen name="(interno)" />
+
 
     </Stack>
   );
