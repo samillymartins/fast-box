@@ -1,12 +1,15 @@
 import { Text, Button, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useRouter } from 'expo-router';
+
 import {
     usarAutenticacao,
 } from '../../contextos/ContextoAutenticacao';
 
 export default function TelaInicial() {
     const { usuario, ehAdministrador, sair } = usarAutenticacao();
+    const router = useRouter();
 
     return (
         <SafeAreaView style={estilos.container}>
@@ -17,7 +20,12 @@ export default function TelaInicial() {
             <Text>
                 Perfil: {ehAdministrador ? 'Administrador' : 'Operador'}
             </Text>
-
+            {ehAdministrador && (
+                <Button
+                    title="Gerenciar usuários"
+                    onPress={() => router.push('/usuarios')}
+                />
+            )}
             <Button title="Sair" onPress={sair} />
         </SafeAreaView>
     );

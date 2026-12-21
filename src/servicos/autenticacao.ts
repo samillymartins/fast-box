@@ -2,6 +2,8 @@ import { randomUUID } from "expo-crypto";
 import type { SQLiteDatabase } from "expo-sqlite";
 import type { Usuario } from "../tipos/usuario";
 
+import { validarDadosUsuario } from "../utilitarios/validarUsuario";
+
 import {
   contarUsuarios,
   buscarUsuarioAtivo,
@@ -25,17 +27,7 @@ export async function cadastrarPrimeiroAdministrador(
   nome = nome.trim();
   login = login.trim().toLowerCase();
 
-  if (!nome) {
-    throw new Error("Informe o nome completo.");
-  }
-
-  if (!/^[a-z0-9._-]{3,32}$/.test(login)) {
-    throw new Error("Informe um login válido.");
-  }
-
-  if (senha.length < 15 || senha.length > 128) {
-    throw new Error("A senha deve ter entre 15 e 128 caracteres.");
-  }
+  const dados = validarDadosUsuario(nome, login, senha);
 
   if (!(await precisaCadastrarAdministrador(banco))) {
     throw new Error("O administrador inicial já foi cadastrado.");
@@ -43,8 +35,8 @@ export async function cadastrarPrimeiroAdministrador(
 
   const usuario: Usuario = {
     id: randomUUID(),
-    nome,
-    login,
+    nome: dados.nome,
+    login: dados.login,
     perfil: "administrador",
   };
 
@@ -78,3 +70,4 @@ export async function autenticarUsuario(
     perfil: usuario.perfil,
   };
 }
+

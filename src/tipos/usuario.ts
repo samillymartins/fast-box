@@ -10,3 +10,8 @@ export interface Usuario {
 export interface UsuarioComSenha extends Usuario {
   senha_hash: string;
 }
+
+export interface UsuarioListado extends Usuario {
+  ativo: 0 | 1;
+}
+
